@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
+/* ============================================================================
+   DESIGN TOKENS & CSS VARIABLES
+   ============================================================================ */
+
+:root,
+.light {
+  /* Colors - Light Mode */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+
+  --accent: #8b5cf6;
+  --accent-foreground: #ffffff;
+
+  --border: #e2e8f0;
+  --ring: #6366f1;
 }
+
+.dark {
+  /* Colors - Dark Mode */
+  --background: #0a0a0f;
+  --foreground: #f8fafc;
+
+  --card: #111118;
+  --card-foreground: #f8fafc;
+
+  --primary: #818cf8;
+  --primary-foreground: #0f172a;
+
+  --secondary: #1e1e2e;
+  --secondary-foreground: #f8fafc;
+
+  --muted: #1e1e2e;
+  --muted-foreground: #94a3b8;
+
+  --accent: #a78bfa;
+  --accent-foreground: #0f172a;
+
+  --border: #27272a;
+  --ring: #818cf8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --primary: #818cf8;
+    --primary-foreground: #0f172a;
+
+    --secondary: #1e1e2e;
+    --secondary-foreground: #f8fafc;
+
+    --muted: #1e1e2e;
+    --muted-foreground: #94a3b8;
+
+    --accent: #a78bfa;
+    --accent-foreground: #0f172a;
+
+    --border: #27272a;
+    --ring: #818cf8;
+  }
+}
+
+/* ============================================================================
+   TAILWIND THEME INTEGRATION
+   ============================================================================ */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================================
+   BASE STYLES
+   ============================================================================ */
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 3s ease infinite;
+}
+
+/* ============================================================================
+   SCROLLBAR STYLING
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--foreground);
+}
+
+/* ============================================================================
+   SELECTION STYLING
+   ============================================================================ */
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
 }
